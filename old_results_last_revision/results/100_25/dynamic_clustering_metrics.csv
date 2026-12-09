@@ -1,0 +1,5 @@
+Scenario,Model,Cluster_Stability_%,CH_Changes_Total,CHCR (Changes/step),Avg_CH_Lifetime_s,Intra_Cluster_1Hop_Conn_%,Intra_Cluster_Path_Reach_%,Comm_Delay_us,Throughput_Kbps
+100_25,GCN,67.07,33,2.3571,1.62,19.2,19.93,70.64,1.43
+100_25,MixHopGCN,68.86,35,2.5,1.54,17.4,18.53,72.12,1.33
+100_25,VAST-GCN,66.0,29,2.0714,1.82,19.0,19.8,71.38,1.42
+100_25,DANMF+Attn,65.71,42,3.0,1.3,13.0,13.27,61.01,0.95

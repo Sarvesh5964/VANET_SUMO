@@ -1,0 +1,5 @@
+cluster,vehicle_index,x,y,speed,angle,intra_degree,total_degree,ch_selection_criterion
+0,105,1574.71,2098.4,11.54,90.0,4,4,degree_centrality
+1,68,598.4,531.75,13.07,180.0,5,5,degree_centrality
+2,5,598.4,1155.55,10.5,180.0,5,5,degree_centrality
+3,90,1101.6,1115.56,14.5,0.0,7,7,degree_centrality

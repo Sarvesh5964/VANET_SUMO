@@ -1,0 +1,5 @@
+cluster,vehicles,average_speed,ch_vehicle_index,ch_intra_degree,ch_total_degree,modularity_Q,silhouette_S,cluster_density_D
+0,27,12.757,10,4,4,0.6995,0.2514,0.071
+1,21,12.926,81,2,3,0.6995,0.2514,0.071
+2,34,11.921,96,4,4,0.6995,0.2514,0.071
+3,18,12.244,5,4,4,0.6995,0.2514,0.071

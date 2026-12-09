@@ -1,0 +1,5 @@
+Model,Final_Loss_mean,Final_Loss_std,Time_s_mean,Time_s_std
+DANMF+Attn,4.098418,,0.01,
+GCN,1.119693,,0.01,
+MixHopGCN,1.192163,,0.0,
+VAST-GCN,1.174663,,0.03,

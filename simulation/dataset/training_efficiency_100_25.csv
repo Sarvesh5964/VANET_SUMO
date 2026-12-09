@@ -1,0 +1,4 @@
+Scenario,Model,Loss_after_300_Epochs,Training_Time_seconds,Formatted_Time
+100_25,GCN,0.390509,0.74,0m 0.74s
+100_25,MixHopGCN,0.083611,0.93,0m 0.93s
+100_25,VAST-GCN,0.362752,2.19,0m 2.19s

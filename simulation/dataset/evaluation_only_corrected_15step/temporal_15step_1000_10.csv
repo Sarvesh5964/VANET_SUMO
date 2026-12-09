@@ -1,0 +1,6 @@
+Evaluation,Checkpoint_Seed,Model,Eval_Steps,Eval_Timestep_Start,Eval_Timestep_End,Eval_Vehicles,CH_Changes,CHCR,CH_Lifetime_s,1Hop_Conn_%,Path_Reach_%,Delay_us,Throughput_Kbps
+saved_checkpoint_eval_only,42,GCN,15,19.0,33.0,995,40,2.8571,1.36,10.59,20.77,342.11,1.49
+saved_checkpoint_eval_only,42,MixHopGCN,15,19.0,33.0,995,37,2.6429,1.46,4.74,18.44,898.81,1.32
+saved_checkpoint_eval_only,42,VAST-GCN,15,19.0,33.0,995,38,2.7143,1.43,13.0,67.33,673.87,4.83
+saved_checkpoint_eval_only,42,DANMF+Attn,15,19.0,33.0,995,30,2.1429,1.76,8.07,12.07,233.19,0.87
+saved_checkpoint_eval_only,42,DANMF+MAL-ACH,15,19.0,33.0,995,27,1.9286,1.94,5.47,5.98,100.44,0.43

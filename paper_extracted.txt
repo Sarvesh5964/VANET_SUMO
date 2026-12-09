@@ -1,0 +1,1112 @@
+=== PAGE 1 ===
+RESEARCH ARTICLE
+International Journal of Networked and Distributed Computing (2025) 13:25
+https://doi.org/10.1007/s44227-025-00069-w
+Head (CH) is important to keep the network stable and 
+working well. The usual ways of clustering often can’t keep 
+clusters steady or pick CHs well when traffic isn’t the same 
+everywhere, like when speeds change a lot or there are dif -
+ferent numbers of vehicles.
+Graph Neural Networks (GNNs) have made big steps in 
+understanding complex spatial relationships in structured 
+data [2, 3]. Graph Convolutional Networks (GCNs), a type 
+of GNN, are great at learning how nodes relate in graph-like 
+setups [4]. But normal GCN models don’t do well at catch-
+ing how things change over time or how important different 
+features are. These things matter a lot in networks where 
+vehicles move around a lot. Because of these limits, a better 
+way is required to model things that looks at space, time, 
+and feature-level changes.
+To address these challenges, The novelty of the pro -
+posed V AST-GCN (Vehicular Attention-based Spatio-
+Temporal Graph Convolutional Network) framework lies 
+1 Introduction
+Vehicular Ad-Hoc Networks (V ANETs) are key to the 
+growth of Intelligent Transportation Systems (ITS). They 
+allow vehicles to talk to each other in real time. This com -
+munication setup helps make traffic flow better, roads safer, 
+and driving more enjoyable [ 1]. But V ANETs change a lot 
+and. Their layout shifts often, vehicles move in ways you 
+can’t predict, and the number of cars on the road goes up 
+and down. These things make it hard to create clustering 
+protocols that work well and can grow. Picking a Cluster 
+  Varuna Gupta
+varunagupta.cs@gmail.com
+Anish Shandilya
+varuna.gupta@christuniversity.in
+1 Christ University, Bengaluru 560029, India
+Abstract
+Vehicular Ad-Hoc Networks (V ANETs) need smart and flexible communication protocols to deal with fast-moving vehi -
+cles and ever-changing network structures. Picking the right cluster head (CH) plays a key role to keep connections stable 
+and reduce routing overhead. This paper presents V AST-GCN (Vehicular Attention-based Spatial-Temporal Graph Con -
+volutional Network), a new model that uses attention to make vehicle grouping and CH selection better across different 
+network sizes. V AST-GCN mixes Graph Convolutional Networks (GCNs) with Spatial, Temporal, and Channel Attention 
+systems. Approach in vehicle settings with 100, 500, and 1000 vehicles has been tested using real-time info like speed 
+and place. The design has transformer blocks to model time-based features and attention modules to improve space and 
+feature relationships leading to better vehicle data. Data have been grouped using the K-Means method and checked with 
+modularity score, silhouette score, and group density. At the time of comparison, it has been observed that V AST-GCN 
+does better than regular GCN and MIXHOP GCN models in cutting down loss making better community structures, and 
+keeping CHs stable when there are few vehicles or they’re moving fast. The proposed V AST-GCN framework exhibits 
+clear advantages over existing spatio-temporal GNNs by delivering superior modularity, silhouette scores, and cluster 
+head stability across diverse vehicular scenarios. Its attention-driven architecture not only improves clustering accuracy 
+but also reduces packet delay and enhances throughput, highlighting its excellence as a robust and scalable solution for 
+dynamic V ANET environments.
+Keywords Vehicular Ad-Hoc Networks (V ANETs) · Cluster Head (CH) selection · Graph Convolutional Networks 
+(GCNs) · Spatial-Temporal attention · Vehicle-to-Vehicle (V2V) communication · Network stability
+Received: 21 August 2025 / Revised: 4 October 2025 / Accepted: 6 October 2025 / Published online: 27 October 2025
+© The Author(s) 2025
+VAST-GCN: An Attention-Driven Graph Convolutional Network (GCN) 
+for Robust Cluster Head Selection in Vehicular Ad-Hoc Networks
+Anish Shandilya1 · Varuna Gupta1  · Bosco Paul Alapatt1 · Ramesh Chandra Poonia1
+1 3
+
+=== PAGE 2 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+in its comprehensive integration of multi-scale attention 
+mechanisms within the GCN paradigm, setting it apart from 
+existing spatio-temporal GNN approaches. Unlike earlier 
+models that either focus primarily on spatial relationships or 
+incorporate basic temporal components, V AST-GCN syner-
+gistically embeds spatial attention, temporal attention, and 
+channel (feature) attention at multiple layers of the network. 
+This allows V AST-GCN to dynamically prioritize significant 
+vehicles and features across both space and time, adaptively 
+learning which interactions and patterns are most relevant 
+for robust clustering and reliable Cluster Head selection 
+in varying V ANET scenarios. In doing so, V AST-GCN not 
+only captures richer and more nuanced dependencies in 
+vehicular networks but also demonstrates improved adapt -
+ability and scalability when compared to standard GCN and 
+other recent baselines.
+To address these challenges, this paper proposes the 
+V AST-GCN (Vehicular Attention-based Spatio-Temporal 
+Graph Convolutional Network) framework, which inte -
+grates spatial, temporal, and channel attention modules into 
+the conventional GCN architecture to strengthen the cluster-
+ing process and facilitate robust CH selection in V ANETs.
+The foremost contributions of our conducted research 
+work are:
+ ● To develop a novel attention-driven Graph Convolution-
+al Network model (V AST-GCN) that integrates Spatial, 
+Temporal, and Channel Attention mechanisms for effec-
+tive clustering formation and stable cluster head (CH) 
+selection in V ANETs.
+ ● To simulate vehicular environments with varying node 
+densities (100, 500, and 1000 vehicles) and dynamic 
+speeds (10 M/s, 25 M/s, 30 M/s), and construct graph-
+structured data based on spatial attributes to train and 
+evaluate the proposed V AST-GCN model.
+ ● To evaluate and compare the performance of V AST-
+GCN with baseline models (standard GCN and MIX -
+HOP GCN) using clustering metrics.
+The rest part of the paper is organized in following sections: 
+Sect. 2 throws light on the state of the art on the present 
+literary works on Graph Convolutional Network model and 
+V ANETs; Sect. 3 presents our proposed model V AST-GCN 
+for effective clustering formation and stable cluster head 
+(CH) selection in V ANETs; Sect. 4 analyzes the results and 
+Sect. 5 presents the conclusions generated from our con -
+ducted research work.
+2 Literature Review
+Vehicular Ad Hoc Networks, or V ANETs, play a key role in 
+building advanced transport systems to enable communica-
+tion between vehicles known as Vehicle-to-Vehicle (V2V) 
+communication. One major challenge in these networks 
+is choosing reliable and steady Cluster Heads (CHs). This 
+choice has a big effect on how well routing works and how 
+data spreads.
+In earlier research [ 3, 5, 6] it has been concluded that 
+clustering in V ANETs often relies on non-learning meth -
+ods like mobility forecasting and distance-based measures. 
+While these methods save on computation, they struggle 
+with frequent CH changes caused by the rapid mobility and 
+shifting topology of vehicular networks. Research work [1] 
+looked into spectral clustering methods to address such dif-
+ficulties. Their approach uses eigenvalue decomposition to 
+form graphs based on how far vehicles are from each other. 
+Even so, these methods consider a narrow set of factors 
+such as relative distance, and miss out on the wider rela -
+tional data available in real-time V ANET scenarios. Recent 
+research uses Graph Neural Networks (GNNs) to improve 
+how node representations work and to enhance CH stability. 
+GNNs outperform traditional methods [ 7–9] by identifying 
+complex connections and patterns within V ANETs. How -
+ever traditional Graph Convolutional Networks (GCNs) 
+focus on gathering information from local neighborhoods. 
+This limits their ability to understand how vehicles relate 
+to each other over longer distances. As a result, this often 
+causes multiple CH transitions in scenarios with changing 
+mobility.
+To reduce the limitations posed by locality in Graph Con-
+volutional Networks or GCNs, researchers have proposed 
+temporal extensions, including spatio-temporal GCNs. 
+Some existing research [ 2] created models that connect 
+spatial and temporal vehicle behavior to enhance clustering 
+and prediction with richer context. However, these models 
+often struggle with adapting to features the ability to focus 
+on more crucial signals like speed and density when cluster-
+ing data.
+Attention-focused methods show strong promise in 
+this area. Dynamic clustering or context-aware models [ 6, 
+10] have been used to increase routing stability. Building 
+on these ideas, our design introduces a spatio-temporal 
+attention framework. It combines spatial attention, feature 
+attention based on channels, and a temporal transformer 
+component. The approach takes cues from architectures 
+1 3
+25 Page 2 of 17
+
+=== PAGE 3 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+described in [ 11, 12]. This model helps identify congested 
+zones and captures how vehicles interact over time.
+The spatial attention module identifies key structural 
+nodes, while the channel attention mechanism focuses on 
+factors like speed and position based on how they affect 
+clustering. The temporal transformer processes sequences 
+of vehicle states similar to self-supervised methods in [ 13], 
+and handles long-term relationships better than older RNNs 
+or LSTMs.
+On the other hand, research [ 12, 14] explores meth -
+ods based on edge clustering [ 15] and trust, but they do 
+not tackle the issue of how CH assignments change with 
+time. Our approach solves this by creating stable vehicle 
+representations and reducing the Cluster Head Change Rate 
+(CHCR), a measure that most past studies tend to ignore.
+MIXHOP GCN extends GCNs via multi-hop neighbor -
+hood aggregation, offering improvements in spectral learn -
+ing but performing poorly in scenarios with frequent CH 
+changes. To date, no model integrates multi-dimensional 
+attention with GCN to ensure robustness against both net -
+work saturation and high-speed mobility [16–18].
+To sum up, while recent studies show progress in using 
+GCNs spectral clustering, and trust-based methods in 
+V ANETs [19–21], there remains a need to develop cluster -
+ing frameworks that are robust, dynamic, and responsive to 
+different features. The proposed model V AST-GCN (Vehic-
+ular Attention-based Spatial-Temporal Graph Convolutional 
+Network) fills this gap by embedding spatial, temporal, and 
+channel attention within GCNs. This multi-attention design 
+enables adaptive clustering decisions, improving modular -
+ity, silhouette scores, throughput, and CH stability com -
+pared to baseline GCN and MIXHOP GCN.
+3 Proposed Model and Methodology
+In this study a more robust V AST-GCN (Vehicular Atten -
+tion-based Spatial-Temporal Graph Convolutional Network) 
+model has been presented with the help of spatio-temporal 
+attention-based model for clustering and CH selection. The 
+spatial attention mechanism emphasizes structurally sig -
+nificant and high-density regions, thereby identifying key 
+vehicles in the spatial domain. Simultaneously, the channel 
+attention mechanism determines the importance of individ -
+ual features (e.g., speed) in the clustering process. Finally, 
+a transformer block is employed to capture temporal atten -
+tion and vehicle interactions over time more effectively than 
+conventional sequential models.
+3.1 Data Simulation and Preprocessing
+Vehicular mobility data is generated using Simulation of 
+Urban Mobility (SUMO) with varying densities: 100, 500, 
+and 1000 nodes. For each density level, vehicles are simu -
+lated at different speeds: 10 m/s, 25 m/s, and 30 m/s. The 
+following features are recorded:
+ ● Spatial coordinates (X, Y).
+ ● Instantaneous speed.
+ ● Unique vehicle ID.
+These features are used to construct a time-varying graph 
+structure representing the dynamic vehicular network.
+3.2 Graph Construction
+A proximity-based adjacency graph is constructed using 
+the Euclidean distance threshold to define edges between 
+nodes (vehicles). The adjacency matrix A captures the spa -
+tial relationships among nodes for each time window. The 
+final dataset consists of:
+ ● X: Node feature matrix (location, speed).
+ ● A: Adjacency matrix per time frame.
+ ● T: Temporal snapshots of vehicle movement.
+This structure supports the modeling of spatio-temporal 
+dynamics in V ANETs for downstream tasks like clustering 
+and CH selection.
+3.3 VAST-GCN Architecture
+Architecture in Fig. 1 begins with input from SUMO vehi -
+cle data, including feature vectors and an adjacency matrix. 
+These inputs are processed through GCN layers to capture 
+spatial relationships, followed by a Transformer Block to 
+extract temporal dependencies. In Table 1 complete pipeline 
+of the model has been discussed. The resulting feature map 
+is refined using Channel-Spatial Attention modules—one 
+focusing on feature importance (channel attention) and the 
+other on neighbor significance (spatial attention)—to gener-
+ate enriched vehicle embeddings for clustering and Cluster 
+Head (CH) selection in V ANETs.
+Above Fig. 1 is depicting a detailed view of the inter-
+nal architecture of the V AST-GCN model , highlighting 
+how spatial, temporal, and feature-based relationships are 
+1 3
+Page 3 of 17 25
+
+=== PAGE 4 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+use of spatio-temporal attention for embedding generation, 
+followed by K-Means clustering and Cluster Head (CH) 
+selection. The CH selection is based on four dynamic met -
+rics: Relative Speed, Neighborhood Degree, Link Lifetime, 
+and Space Headway, ensuring stability and efficiency in 
+cluster formation.
+The K-Means algorithm was adopted for clustering due 
+to its simplicity, scalability, and computational efficiency 
+in handling dynamic vehicular networks. Unlike spectral 
+clustering or density-based methods, which may become 
+computationally expensive with increasing vehicle density, 
+K-Means provides a lightweight and adaptable approach 
+that can be executed in real-time V ANET scenarios. Its 
+centroid-based partitioning ensures compact and well-sep -
+arated clusters, making it suitable for integration with the 
+graph embeddings generated by V AST-GCN.
+For cluster head (CH) selection, degree centrality was 
+employed as it identifies the node with the highest number 
+of direct connections within a cluster. This criterion ensures 
+that the chosen CH has strong local connectivity, enabling 
+efficient intra-cluster communication and reducing re-clus -
+tering overhead. By combining K-Means clustering with 
+degree centrality, the proposed framework achieves a bal -
+ance of computational tractability and communication reli -
+ability, supporting stable and efficient CH selection across 
+different traffic conditions.
+Algorithm 1 summarizes the complete model pipeline 
+from graph generation to CH selection.
+3.5 Evaluation Metrics
+3.5.1 Network Evaluation Metrics
+In order to evaluate the performance of the network over the 
+proposed model the following parameters are considered.
+processed to generate enriched vehicle embeddings for clus-
+tering in V ANETs.
+The proposed V AST-GCN model processes the spatio-
+temporal graph data using a combination of GCN layers, 
+attention mechanisms, and transformer blocks. The archi -
+tecture is composed of the following Fig. 2.
+These enriched embeddings are better at modelling both 
+what is important (feature-wise) and who is important 
+(neighbor-wise).
+3.4 Clustering and Cluster Head(CH) Selection
+The node embeddings generated from V AST-GCN are 
+clustered using K-Means, with the number of clusters 
+k ∈{ 2,3, 4,5, 6}. For each cluster, a Cluster Head (CH) 
+is selected based on degree centrality, reflecting the most 
+connected node within the cluster.
+Figure 2 Overall pipeline of dynamic graph-enhanced 
+clustering in V ANETs, illustrating data generation, graph 
+construction, embedding via spatio-temporal attention, 
+K-Means clustering, and CH selection based on key parame-
+ters. The complete operational flow of the proposed method-
+ology is illustrated in Fig. 2. It highlights the transformation 
+of real-time vehicular data into graph representations, the 
+Table 1 Illustration of model pipeline
+Component Description
+Input Layer Receives vehicle features and adjacency matrix.
+GCN Layers: Extract spatial relationships using local graph 
+convolutions.
+Transformer 
+Block
+Captures temporal dependencies via multi-head 
+attention.
+Channel-Spatial 
+Attention Module
+Channel attention: Identifies crucial features 
+via pooling and dense layers.
+Spatial attention: Emphasizes relevant neigh-
+boring nodes.
+Output Layer Produces enriched vehicle embeddings for 
+clustering.
+Fig. 1 Internal architecture of the V AST-GCN model
+ 
+1 3
+25 Page 4 of 17
+
+=== PAGE 5 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+3.5.2 Performance Metrics for GCN
+The quality of clustering and CH selection is evaluated 
+using the following metrics:
+ ● Modularity Score (Q): Measures the strength of com -
+munity structure.
+ ● Silhouette Score (S) : Assesses intra-cluster cohesion 
+and inter-cluster separation.
+ ● Cluster Density (D): Quantifies the average connectiv-
+ity within clusters.
+3.6 Comparative Models
+To benchmark the proposed model, two baseline models are 
+implemented:
+ ● Standard GCN: Pure spatial feature extraction without 
+temporal modeling.
+ ● MixHopGCN: Multi-hop graph convolution for ex -
+tended neighborhood learning.
+All models are trained using PyTorch Geometric, and com-
+parative analysis is conducted under identical conditions.
+Packet Delay: Packet latency refers to the duration it 
+takes for a packet to be transmitted from the source to the 
+destination vehicle. The latency in packet transmission is 
+influenced by factors such as noise, network congestion, 
+and the distance traveled between hops. The unit of mea -
+surement is seconds.
+PD
+= Σ N
+i=1
+
+
+T ime a packet is recieved
+− T ime a packet is transmitted
+N umber of packets
+
+
+ (1)
+Throughput (Thr): This network metric refers to the num-
+ber of bits that are effectively transmitted from the source 
+to the destination vehicle within a specific time frame. The 
+measurement is expressed in kilobits per second. Maximiz-
+ing data transfer rate can be accomplished by ensuring a 
+reliable and consistent network connection with the fewest 
+number of intermediate hops.
+CH Stability: The longest interval that can be crowned 
+as CH is the one that is considered most stable. The statisti-
+cal function known as mode provides the vehicle’s interval 
+counts as CH7. This indicates the stability and reliability of 
+the selected cluster based on the relation mapping method.
+Fig. 2 Overall pipeline of dynamic graph-enhanced clustering in V ANETs
+ 
+1 3
+Page 5 of 17 25
+
+=== PAGE 6 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+4.1 Evaluation Environment
+Simulations were conducted using the SUMO framework. 
+All models were implemented in Google Colab and executed 
+on a high-performance computing system. The experiment 
+was conducted on a virtual machine with general-purpose 
+CPUs and an NVIDIA T4 GPU. The system had 12.7 GB of 
+RAM, and the backend was implemented using Python 3 on 
+Google Compute. The underlying system is a Linux-based 
+environment UBUNTU.
+The section describes the simulated environment that was 
+utilized in this paper. The model, assessments, testing proce-
+dures, and V2V communication were implemented in Google 
+Colab. The mobility simulation for the V ANET highway sce-
+nario was conducted using the SUMO software. Table 2 dis-
+plays the crucial parameter configurations for the V ANET.
+In Table 2 FFT (Fast Fourier Transform) size determines 
+the number of discrete frequency bins used in the OFDM 
+(Orthogonal Frequency Division Multiplexing) system. 
+This directly impacts spectral efficiency and resolution: 
+a higher FFT size allows finer frequency separation but 
+increases computational cost. In V ANET simulations, FFT 
+size is often chosen small (e.g., 32, 64) to balance complex-
+ity and real-time requirements.
+4.2 Experimental Parameters
+Three traffic density scenarios (100, 500, and 1000 nodes) 
+and three speed settings (10 m/s, 25 m/s, and 30 m/s) 
+were tested. For each combination, experiments were run 
+across five random seeds , and results were reported as 
+the mean ± standard deviation. Hyperparameters, including 
+optimizer type, learning rate, batch size, maximum epochs, 
+and early-stopping patience, were kept identical across 
+models for fair comparison.
+4.3 Statistical Protocol
+Performance differences between models were validated 
+using paired t-tests and the Wilcoxon signed-rank test, with 
+a significance threshold of p < 0.05. Significant improve -
+ments are highlighted in the results.
+4.4 Ablation Studies
+To examine the contribution of each attention compo -
+nent, three reduced versions of the proposed model were 
+evaluated:
+ ● V AST-GCN − T (without temporal attention).
+ ● V AST-GCN − S (without spatial attention).
+ ● V AST-GCN − C (without channel attention).
+3.7 Pseudocode of the Proposed Framework
+Algorithm 1 Pseudocode of the proposed model
+Input:
+D: List of vehicle densities (e.g., [100, 500, 1000])
+S: List of speeds (e.g., [10 m/s, 25 m/s, 30 m/s])
+k: Number of clusters
+Threshold: Maximum distance for node connection
+Step 1: Simulation and Graph Construction
+For each density d in D:
+ V ← Generate_Vehicle_Nodes(d) For each speed s in S:
+ T ← Simulate_Vehicle_Movement(V , s)
+ X ← Extract_Spatial_Temporal_Features(T)
+ G ← Create_Adjacency_Graph(V , Threshold)
+ A ← Get_Adjacency_Matrix(G)
+Step 2: Feature Embedding via V AST-GCN
+X_attn ← Apply_Spatio_Temporal_Channel_Attention(X, A, T)
+ H1 ← GCN_Layer1(A, X_attn)
+ H2 ← GCN_Layer2(A, H1)
+ E ← H2 // Final node embeddings
+Step 3: Clustering and Cluster Head Selection
+C ← KMeans_Clustering(E, k)
+ For each cluster c in C:
+ nodes ← Nodes_In_Cluster(c)
+ CH ← Select_Cluster_Head(nodes, criteria = ‘degree_centrality’)
+ Store CH
+Step 4:Evaluation Metrics Calculation
+ 4(a): Clustering Metrics
+ Q ← Compute_Modularity_Score(G, C)
+ S ← Compute_Silhouette_Score(E, C)
+ D ← Compute_Cluster_Density(G, C)
+ 4(b): Network level Metrics Calculation
+ TP ← Throughput (bps)
+ PD ← Packet Delay(end-to-end, seconds)
+ CHS ← CH Stability
+Step 5: Comparison
+ GCN ← Run_Model_GCN(X, A)
+ MixHop ← Run_Model_MixHopGCN(X, A)
+ Compare_Results(GCN, MixHop, V AST_GCN)
+Output:
+● Cluster Head selections per scenario
+● Evaluation metrics (Modularity, Silhouette Score, Cluster Den-
+sity, Throughput,
+● Avg Packet Delay, CH Change Rate)
+● Comparative analysis with baseline models (GCN, MIXHOP)
+4 Experimental Setup and Evaluation 
+Protocol
+The experimental evaluation was designed to assess the 
+performance of the proposed V AST-GCN model against 
+two baseline approaches—Standard GCN and MIXHOP 
+GCN—under controlled and reproducible conditions.
+1 3
+25 Page 6 of 17
+
+=== PAGE 7 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+5.1 Training Efficiency
+In the Table 3; Fig. 3, the performance of three different 
+Graph Convolutional Network (GCN) models over 300 
+training epochs are compared, evaluating them based on 
+Loss after 300 Epochs (a measure of model error – lower is 
+better) & time taken to run 300 Epochs (a measure of com -
+putational efficiency – lower is better). V AST-GCN (Pro -
+posed) achieves the lowest loss, indicating best accuracy/
+performance. GCN is the fastest, but with highest loss (least 
+5 Result and Analysis
+In this section, the performance of the proposed model is 
+assessed through two complementary perspectives: GCN 
+performance metrics and network evaluation analysis. For 
+the network evaluation, the proposed approach is bench -
+marked against two baseline models, GCN and MixHop -
+GCN, with respect to cluster head (CH) stability, throughput, 
+and packet delay. In terms of GCN performance metrics, 
+the proposed model is further compared with state-of-the-
+art methods using modularity and the Silhouette Score. 
+Prior to presenting these evaluation outcomes, it is essential 
+to establish the training efficiency of the model, which is 
+examined by analyzing the loss function in relation to the 
+computation time required for 300 training epochs.
+Table 3 Comparative analysis
+Model Loss after 300 
+Epochs
+Time taken to run 
+300 Epochs
+GCN 0.00183 1 min 1 sec
+MixHopGCN 0.00089 5 min 32 Sec 12 ms
+V AST - GCN (Proposed) 0.00063 2 min 16 Sec 40 ms
+Fig. 3 Training efficiency of 3 different models
+ 
+Parameter Value
+New Radio Model
+FFT(Fast Fourier Transform) size 32Number of data subcarriers 52Number of bits per OFDM symbol 10Number of symbols 102
+Number of cyclic prefixes 16EbN0db 0Speed of Light 3X108 m/s
+Path Delay distance/ speed of light
+Speed 24.15 GHzWavelength 3X108
+24.15X109 ≈ 0.0124m
+Doppler shift v/λ (where v = vehicle speed)
+Network Parameters
+Time consumed in data transfer total dist
+3∗10−9
+Size of packet 64
+Data rate ( packets/sec) 14
+Energy assigned to each bit 0.3 X 10−3
+Table 2 Configuration parameters 
+1 3
+Page 7 of 17 25
+
+=== PAGE 8 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+sparse-graph setting, the partitions are very well-defined 
+and proposed method achieve high modularity as clusters 
+increase.
+Whereas, for the medium-density scenario where vehi -
+cle nodes are 500, V AST-GCN consistently outperforms 
+the others in modularity. Proposed method rises score at 
+2 clusters to higher score at 6 clusters, showing a steep, 
+nearly linear increase. The standard GCN also increases but 
+more modestly. MIXHOP yields the lowest values. Thus, 
+V AST-GCN curve is the highest and most rapidly increas-
+ing. These results suggest that for a moderate-density graph, 
+proposed method finds much denser intra-community links 
+& clusters are far more internally cohesive relative to ran -
+dom expectation.
+At the other hand, for the highest-density graph with 
+nodes 1000, V AST-PGCN achieves a peak. In all the meth-
+ods, modularity increases only slightly from 2 to 4 clusters. 
+The key observation is that all scores values are much lower. 
+This reflects that a very dense graph makes any partition 
+look nearly random. In summary, the dense network yields 
+low-quality partitions.
+Whereas Fig. 5 is representing the variation of modular -
+ity with respect to the number of clusters at different vehicle 
+speeds (10, 25, and 30). In the speed 10 m/s scenario, GCN 
+and V AST-GCN show similar behavior, both peak around 
+3 clusters and then fluctuate. V AST-GCN follows almost 
+the same shape but ends slightly higher. MIXHOP stays 
+accurate). MIXHOP GCN offers better accuracy than GCN 
+but is the slowest among the three.
+V AST-GCN balances accuracy and training time effec-
+tively, making it a promising improvement.
+5.2 Performance Metrics for GCN
+5.2.1 Modularity (Community Detection)
+Higher modularity scores suggest tighter, more homog -
+enous clusters. Again, the proposed V AST-GCN performs 
+best here, indicating it produces clearer community struc -
+tures in the embedded space. Figure 4 is indicating GCN 
+consistently achieves the highest modularity in comparison 
+with V AST-GCN (proposed model) and MIXHOP. In Fig. 4, 
+With higher density, V AST-GCN significantly outperforms 
+both GCN and MIXHOP, showing a strong upward trend in 
+modularity as clusters increase. GCN and V AST-GCN show 
+comparable performance, with V AST-GCN slightly ahead 
+at certain cluster counts.
+In this graph under the low-density scenario where den -
+sity of vehicle nodes are 100, all three models show steadily 
+increasing modularity as the number of clusters grows 
+from 2 to 6. V AST-GCN starts lower with 2 clusters but 
+rises sharply by 6 clusters with high modularity score. All 
+three trends are roughly monotonic. These high modular -
+ity values indicate very strong community structure. In this 
+Fig. 4 Modularity vs. Number of Clusters for GCN, PROPGCN, and MIXHOP (at various density 100, 500 and 1000)
+ 
+1 3
+25 Page 8 of 17
+
+=== PAGE 9 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+scenarios (1000 nodes), all models showed limited 
+gains due to network saturation, though V AST-GCN still 
+slightly outperformed the baselines.
+ ● V AST-GCN performed best at 10 m/s and 25 m/s, es -
+pecially with more clusters. At 30 m/s, GCN peaked 
+slightly higher, but V AST-GCN remained competitive, 
+demonstrating strong adaptability to high-mobility 
+environments.
+5.2.2 Silhouette Score
+The Silhouette Score is a metric used to evaluate the qual -
+ity of a clustering result. To assess how well-separated and 
+cohesive the clusters are. A higher average silhouette score 
+indicates better clustering.
+At 100 500 and 1000 Vehicle Silhouette Score value at dif -
+ferent vehicles.
+At 10, 25 and 30 Speed  Silhouette Score value at different 
+speed.
+In Fig. 6, V AST-GCN shows a little better score in respect to 
+standard GCN & MixHop, indicating more distinct and well-
+separated vehicle clusters if the vehicle density is at low i.e. 
+100 vehicles. Proposed method consistently outperforms 
+essentially flat at a very low score across all cluster counts. 
+The modest peak at 3 clusters and small gain by cluster 5 
+indicate that community structure is weak in this case; add-
+ing clusters yields only incremental improvements.
+Whereas, for speed 25 m/s, the patterns are similar to 
+Speed10. V AST-GCN starts a bit lower socre, climbs more 
+steadily, and reaches higher at 5 clusters. In summary, the 
+community detection quality is again fair. This implies that 
+raising the number of clusters has only a minor effect and 
+Propsed method has clusters are only tighter than GCN.
+For speed 30 m/s, GCN achieves the highest modularity 
+overall, peaking at 4 clusters, indicating strong adaptability 
+to dynamic graph conditions. V AST-GCN starts lower but 
+improves steadily, matching GCN at 5 clusters, suggesting it 
+benefits from finer clustering. MIXHOP consistently under-
+performs, with modularity decreasing as clusters increase. 
+Overall, GCN performs best in high-speed scenarios, while 
+proposed method catches up with increased cluster granu -
+larity and it finds communities more effectively with more 
+stable & linear growth.
+ ● Across all densities, modularity improved as cluster 
+count increased. V AST-GCN consistently achieved 
+higher modularity, especially in low (100 nodes) and 
+medium (500 nodes) densities, indicating stronger and 
+more cohesive community structures. In high-density 
+Fig. 5 Modularity vs. Number of Clusters for GCN, PROPGCN, and MIXHOP (at various speed 10, 25 and 30)
+ 
+1 3
+Page 9 of 17 25
+
+=== PAGE 10 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+5.3 Network Evaluation Performance Analysis
+5.3.1 Cluster Head Stability Analysis
+The V AST-GCN model uses relational mapping to beat 
+baseline models like GCN and MixHopGCN in cluster head 
+stability. It holds up better across different vehicle densities 
+of 100, 500, and 1000 and speeds of 10, 25, and 30 units. 
+This advantage comes from its ability to adjust to changing 
+conditions in V ANET environments. The system’s built-in 
+toughness allows steadier cluster head selection even when 
+traffic patterns shift or network connections vary. To vali -
+date this, tests used metrics like the stability of cluster heads 
+throughput packet delay, and how often cluster heads need 
+replacing. The results show V AST-GCN brings better stabil-
+ity faster throughput fewer delays, and less need to replace 
+cluster heads. This adaptability is important to handle real-
+life V ANETs, as it keeps clusters stable longer, makes com-
+munication more efficient, and boosts network reliability.
+The Cluster Head Stability Value checks the stability or 
+reliability of the chosen Cluster Head over time in a Vehicu-
+lar Ad-Hoc Network. The longer a CH remains in its role 
+without needing to be changed, the more stable and efficient 
+the cluster communication becomes. A lower value indi -
+cates higher CH stability, fewer CH replacements and better 
+performance.
+the others as the density is increased to 500 vehicles. This 
+shows balanced density supports stable clustering.
+For density 1000 GCN and V AST-GCN show simi -
+lar behavior with little improvement in score of proposed 
+method and Silhouette scores likely decline across methods 
+due to cluster overlap and dense interactions.
+In Fig. 7, for speed 10 m/s & density is 1000 vehicles 
+V AST-GCN likely have higher Silhouette scores, as vehicle 
+trajectories are more stable & aiding clustering and indicat-
+ing precise cluster formation. Other methods shows low 
+score with better score. For speed 25 m/s there is a slight 
+dip in all models but proposed method are more robust then 
+standard GCN & MixHop. High Silhouette scores are likely 
+associated with moderate densities at lower speeds. For 
+speed 30 m/s proposed method stipulate lower scores, indi-
+cating noisy and overlapping clusters due to rapid dynamics 
+and reducing separability. Silhouette score tends to decrease 
+as speed increases. GCN performance is a marginally higher.
+V AST-GCN consistently yielded higher silhouette scores, 
+indicating improved inter-cluster separation and intra-clus -
+ter cohesion. The improvement was more evident under 
+moderate densities and lower speeds. However, at high 
+densities and speeds, silhouette scores decreased across all 
+models, yet V AST-GCN maintained a competitive edge.
+Fig. 6 Silhouette score comparison of GCN, MIXHOP and V AST-GCN at Density = 100, 500 and 1000
+ 
+1 3
+25 Page 10 of 17
+
+=== PAGE 11 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+stability. Notably, in cluster 3, both GCN and the Proposed 
+Model exhibit similarly high stability values, while MIX -
+HOP underperforms across most clusters. The V AST-GCN 
+model maintains higher stability values in clusters 2, 3, and 
+4, with MIXHOP achieving its best performance in cluster 
+2, though still slightly below the Proposed Model. In the 
+1000-vehicle scenario, although the gap between models 
+narrows in cluster 1 and cluster 2, the Proposed Model 
+again demonstrates dominant performance in clusters 3 and 
+4, with CH stability values approaching or exceeding 70. 
+GCN maintains relatively consistent performance, while 
+At 100 500 and 1000 Vehicle  Cluster head stability value 
+analysis at different vehicles.
+In Fig. 8 presents a comparative analysis of cluster head 
+(CH) stability values across three vehicular scenarios—100, 
+500, and 1000 vehicles—using three models: GCN, MIX -
+HOP, and a V AST-GCN. Each scenario evaluates CH stabil-
+ity across four clusters.
+In the 100-vehicle scenario, the V AST-GCN Proposed 
+Model consistently outperforms both GCN and MIXHOP 
+in three out of four clusters, demonstrating superior CH 
+Fig. 7 Silhouette score comparison of GCN, MIXHOP and V AST-GCN at Different speed = 10, 25 and 30
+ 
+Fig. 8 Cluster Head (CH) stability comparison for 100, 500 and 1000 vehicle across four clusters using GCN, MIXHOP, and the Proposed 
+Model(V AST-GCN)
+ 
+1 3
+Page 11 of 17 25
+
+=== PAGE 12 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+5.3.2 Throughput
+Throughput helps to measure the ability of a chosen clus -
+ter head to keep communication dependable in a changing 
+vehicular setting. A stable CH maintains high throughput, 
+indicating consistent and efficient data delivery between 
+cluster members and the CH.
+At 100, 500 and 1000:  Figure 10 provides a compara -
+tive analysis of network throughput performance across 
+three vehicular densities—100, 500, and 1000 vehicles—
+evaluated using three models: GCN, MIXHOP, and a V AST-
+GCN. Throughput, measured in Kbps, is analyzed over four 
+cluster groups in each scenario.
+In the 100-vehicle scenario, the Proposed Model consis -
+tently achieves the highest throughput across all clusters. 
+This trend indicates that the V AST-GCN is more effective in 
+maintaining data transmission efficiency even in low-den -
+sity networks. For the 500-vehicle scenario, the throughput 
+improves significantly for all models, particularly for the 
+Proposed Model and GCN. In the 1000-vehicle scenario, 
+both the Proposed Model and GCN demonstrate strong 
+throughput across all clusters, with the Proposed Model 
+slightly outperforming GCN in clusters 1 and 3. Sharp 
+throughput reduction observed in MixHopGCN results from 
+its reliance on multi-hop feature aggregation, which often 
+leads to over-smoothing in sparse graphs. This reduces the 
+discriminative power of node embeddings and hinders effi -
+cient packet forwarding, ultimately lowering throughput. In 
+contrast, the attention-driven design of V AST-GCN main -
+tains robust feature representations, ensuring consistently 
+higher throughput. The highest throughput values—over 7 
+Kbps—are achieved by the Proposed Model in clusters 1, 2, 
+and 3, illustrating its robustness under high-density condi -
+tions. Overall, the V AST-GCN consistently delivers supe -
+rior throughput across all vehicular densities, confirming 
+its efficiency and scalability in high-mobility vehicular net-
+works. GCN shows stable performance as network density 
+MIXHOP continues to yield the lowest CH stability across 
+most clusters.
+Overall, the analysis suggests that the V AST-GCN pro -
+vides more robust and stable cluster head selections, par -
+ticularly as vehicular density increases, indicating its 
+effectiveness in highly dynamic vehicular networks.
+At 10, 25 and 30 Speed: Figure 9 illustrates a comparative 
+analysis of Cluster Head (CH) stability values across three 
+vehicular speed scenarios—10, 25, and 30 units—evaluat -
+ing the performance of three models: GCN, MIXHOP, and a 
+V AST-GCN. In the 10-speed scenario, the Proposed Model 
+consistently outperforms the other two models in clusters 1 
+to 3, indicating stronger CH stability. The Proposed Model 
+is better suited for low-speed vehicular environments, likely 
+due to more stable connectivity. In the 25-speed scenario, 
+the Proposed Model maintains its leading performance 
+across all clusters, with particularly notable improvements 
+in clusters 1, 3, and 4. GCN and MIXHOP exhibit moderate 
+stability values, but the gap between them and the Proposed 
+Model remains evident, underscoring the Proposed Model’s 
+robustness as vehicle speed increases. For the 30-speed sce-
+nario, the Proposed Model continues to demonstrate high 
+stability in clusters 2 and 4, nearly matching or slightly trail-
+ing GCN in cluster 4. However, in cluster 1, GCN signifi -
+cantly outperforms both MIXHOP and the Proposed Model. 
+MIXHOP remains the least stable across all clusters, espe -
+cially in high-speed conditions.
+Overall, the analysis indicates that the V AST-GCN 
+consistently achieves superior CH stability across vary -
+ing speeds, particularly at moderate levels. GCN performs 
+competitively, especially at higher speeds, while MIXHOP 
+shows the least favorable performance, suggesting limited 
+adaptability to dynamic vehicular conditions. These find -
+ings support the Proposed Model’s efficacy in maintain -
+ing cluster stability under fluctuating mobility scenarios in 
+vehicular ad hoc networks (V ANETs).
+Fig. 9 Cluster Head (CH) stability comparison at speed 10, 25 and 30 using GCN, MIXHOP, and the Proposed Model(V AST-GCN)
+ 
+1 3
+25 Page 12 of 17
+
+=== PAGE 13 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+dynamic vehicular environments requiring reliable data 
+transmission.
+Throughput is measured in Kbps (kilobits per second) 
+and analyzed across 4 different clusters within each sce -
+nario. The Proposed Model shows superior throughput 
+performance in almost all 4 clusters indicating its strength 
+in smaller networks. GCN performs well in cluster 3 but 
+poorly in clusters 1 and 2. MixHop shows limited through -
+put across all clusters in this low-density scenario. V AST-
+GCN adapts better to sparse environments and maintains 
+higher throughput in at least two clusters.
+5.3.3 Packet Delay
+Packet Delay refers to the total time taken for a data packet 
+to travel from the source vehicle to the destination vehicle in 
+a V ANET. In V ANETs, especially for safety-critical applica-
+tions low delay is crucial for effective and timely decision-
+making. Low packet delay means smoother communication 
+and better performance of real-time services.
+At 100, 500 and 1000 Vehicles:  In Fig. 12, the 
+graphs compare packet delay performance across three 
+increases, while MIXHOP underperforms, indicating lim -
+ited adaptability. These results substantiate the Proposed 
+Model’s suitability for throughput-optimized applications 
+in vehicular ad hoc networks (V ANETs).
+At 10, 25 and 30 Speed:  In Fig. 11, graphs illustrate 
+throughput performance across varying vehicle speeds (10, 
+25, and 30 units) using three models: GCN, MIXHOP, and 
+a V AST-GCN.
+At 10-speed, the Proposed Model and GCN show com -
+parable performance, both achieving high throughput across 
+all clusters. At 25-speed, the Proposed Model exhibits the 
+highest throughput in most clusters, indicating superior 
+adaptability at moderate mobility. GCN follows closely, 
+while MIXHOP again performs the worst. At 30-speed, the 
+Proposed Model clearly outperforms both GCN and MIX -
+HOP. GCN maintains relatively strong performance, though 
+slightly lower than the Proposed Model.
+The Proposed Model demonstrates robust and consis -
+tent throughput across all speed scenarios, with increasing 
+advantage at higher mobility. GCN remains competitive, 
+while MIXHOP underperforms, especially at higher speeds. 
+This highlights the Proposed Model’s effectiveness for 
+Fig. 10 Throughput comparison for 100, 500 and 1000 vehicles using GCN, MIXHOP, and the Proposed Model
+ 
+Fig. 11 Throughput comparison at speed10,25 and 30 using GCN, MIXHOP, and the Proposed Model
+ 
+1 3
+Page 13 of 17 25
+
+=== PAGE 14 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+5.4 Average Cluster Head Change Rate Comparison
+Average Cluster Head Change Rate Comparison is an essen-
+tial metric to evaluate cluster stability in V ANETs. Frequent 
+changes in cluster heads increase re-clustering overhead, 
+reduce throughput, and introduce packet delays, while lower 
+change rates indicate stronger and more reliable cluster for-
+mations. To comprehensively validate the proposed model, 
+the average CH change rate is compared across varying 
+vehicle densities (100, 500, and 1000 nodes) and mobility 
+speeds (10, 25, and 30 m/s).
+Table 4 is showing the comparative analysis of Clus -
+ter Head (CH) change rates for GCN, MixHop, and 
+models—GCN, MIXHOP, and the Proposed Model—under 
+varying vehicle densities.
+The Proposed Model consistently achieves the lowest 
+packet delay across all cluster sizes and vehicle counts. 
+MIXHOP exhibits the highest delay, especially under high-
+density conditions (500 and 1000 vehicles), while GCN 
+shows moderate performance.
+At 10, 25 and 30 Speed:  This Fig. 13 compares packet 
+delay across GCN, MIXHOP, and the V AST-GCN at differ-
+ent vehicular speeds.
+The Proposed Model consistently achieves the lowest 
+delay, especially at higher speeds (25 and 30), where MIX-
+HOP performs the worst. At speed 10, all models show 
+comparable results, with slight advantage for the Proposed 
+Model.
+The Proposed Model demonstrates superior efficiency in 
+minimizing packet delay, particularly in sparse and dense 
+vehicular networks, making it the most effective for latency-
+sensitive applications. V AST-GCN maintains low packet 
+delay across all speeds, proving its robustness under mobil-
+ity variations in vehicular networks.
+Table 4 Comparison of cluster head (CH) change rates for GCN, MIX-
+HOP, and V AST-GCN
+GCN MixHop V AST-GCN
+Vehicles 100 0.477 0.896 0.4146
+Vehicles 500 9.820 9.9411 08.62
+Vehicles 1000 13.560 23.182 13.618
+Speed 10 m/s 10.332 14.8159 9.815
+Speed 25 m/s 7.379 12.662 4.4010
+Speed 30 m/s 5.961 6.9780 5.972
+Fig. 13 Packet delay comparison at speed 10, 25 and 30 using GCN, MIXHOP, and the Proposed Model
+ 
+Fig. 12 Packet delay comparison for 100, 500 and 1000 vehicles using GCN, MIXHOP, and the Proposed Model
+ 
+1 3
+25 Page 14 of 17
+
+=== PAGE 15 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+These outcomes demonstrate the model’s adaptability and 
+confirm its value as a technically superior approach for real-
+time vehicular communication.
+6 Limitations of the Study
+While the proposed V AST-GCN demonstrates strong per -
+formance across multiple metrics, certain limitations must 
+be acknowledged. First, all experiments were conducted 
+using simulated vehicular mobility data generated in SUMO 
+hence, real-world variability (e.g., GPS errors, road obsta -
+cles, driver behavior) may not be fully captured. Second, 
+in high-speed scenarios, standard GCN marginally out -
+performed V AST-GCN in modularity, indicating possible 
+sensitivity of the attention mechanism to noise and rapid 
+topology changes. Finally, only three baseline models (GCN 
+and MIXHOP) were compared inclusion of other advanced 
+spatio-temporal GNNs could further strengthen benchmark-
+ing. These limitations advise a new path for future work.
+7 Conclusion
+This research introduces V AST-GCN, a novel spatio-tem -
+poral attention-enhanced Graph Convolutional Network 
+framework designed to address the challenges of clustering 
+and cluster head (CH) selection in dynamic Vehicular Ad-
+Hoc Networks (V ANETs). Through extensive simulation 
+V AST-GCN across varying vehicle densities (100, 500, and 
+1000) and mobility speeds (10 m/s, 25 m/s, and 30 m/s). 
+Low CH change rate mean less routing overhead and 
+improved data transmission consistency. MixHop records 
+the highest change rates under most conditions, indicating 
+reduced stability, while V AST-GCN demonstrates compar-
+atively lower change rates, highlighting its effectiveness in 
+maintaining stable clusters.
+The Fig. 14 compares the average cluster head (CH) 
+change rate for GCN, MIXHOP, and the V AST-GCN 
+under varying vehicle densities (100, 500, 1000) and 
+speeds (10, 25, 30 m/s).
+Key Observations:
+ ● The Proposed Model consistently achieves the lowest 
+CH change rate across all conditions, indicating higher 
+stability.
+ ● MIXHOP exhibits the highest volatility, especially un -
+der high density (1000 vehicles) and speed (10 m/s), 
+suggesting reduced CH reliability.
+ ● GCN performs moderately but is outperformed by the 
+Proposed Model in every scenario.
+The results highlight the excellence of V AST-GCN in 
+addressing long-standing challenges of V ANET clustering. 
+Unlike baseline models that suffer from frequent cluster 
+head changes or reduced performance under dense traffic, 
+V AST-GCN sustains high throughput, low packet delay, and 
+more cohesive cluster structures across all tested conditions. 
+Fig. 14 Comparison of Cluster Head (CH) change rates for GCN, MIXHOP, and V AST-GCN across varying vehicle densities (100, 500, and 1000) 
+and mobility speeds (10 m/s, 25 m/s, and 30 m/s)
+ 
+1 3
+Page 15 of 17 25
+
+=== PAGE 16 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+Declarations
+Competing Interests The authors declare no competing interests.
+Open Access   This article is licensed under a Creative Commons 
+Attribution-NonCommercial-NoDerivatives 4.0 International License, 
+which permits any non-commercial use, sharing, distribution and 
+reproduction in any medium or format, as long as you give appropri -
+ate credit to the original author(s) and the source, provide a link to the 
+Creative Commons licence, and indicate if you modified the licensed 
+material. You do not have permission under this licence to share 
+adapted material derived from this article or parts of it. The images or 
+other third party material in this article are included in the article’s Cre-
+ative Commons licence, unless indicated otherwise in a credit line to 
+the material. If material is not included in the article’s Creative Com -
+mons licence and your intended use is not permitted by statutory regu-
+lation or exceeds the permitted use, you will need to obtain permission 
+directly from the copyright holder. To view a copy of this licence, visit  
+h t t p :   /  / c r e a t i  v e c  o m m o  n  s .  o r   g / l  i c e  n s  e  s /   b y  - n c  -  n d / 4 . 0 /.
+References
+1. Hu H, Lee MJ (2022) Graph neural network-based clustering 
+enhancement in V ANET for cooperative driving, In: Proceed -
+ings of the International Conference on Artificial Intelligence and 
+Information Communication (ICAIIC), Feb. pp. 162–167
+2. Wang Y , Jing C (2022) Spatiotemporal graph convolutional 
+network for multi-scale traffic forecasting. ISPRS Int J Geo-Inf 
+11(2):102
+3. Khan Z, Koubaa A, Fang S, Lee MY , Muhammad K (2021) A 
+connectivity-based clustering scheme for intelligent vehicles. 
+Appl Sci 11(5):2413
+4. Kumari R, Dalal K (2025) A novel graph convolution–based 
+immediate neighborhood extraction in V ANET stability enhance-
+ment. Int J Commun Syst 38(9):e70099
+5. Kumari A, Kumar S, Raw RS (2024) Modified clustering and 
+incentivized stable CH selection for reliable V ANET communi -
+cation. Cluster Comput, pp. 1–23
+6. de Zepeda MVN, Meng F, Su J, Zeng XJ, Wang Q (2021) 
+Dynamic clustering analysis for driving styles identification. Eng 
+Appl Artif Intell 97:104096
+7. Saleem MA, Shijie Z, Sarwar MU, Ahmad T, Maqbool A, Shi -
+vachi CS, Tariq M (2021) Deep learning-based dynamic stable 
+selection in V ANET. J Adv Transp 2021:1–21
+8. Li X, Chen M, Liu Y , Zhang Z, Liu D, Mao S (Aug 2023) Graph 
+neural networks for joint communication and sensing optimiza -
+tion in vehicular networks, IEEE J Sel Areas Commun, vol. 41, 
+no. 8, pp. 2394–2408
+9. Saleem MA, Shijie Z, Sarwar MU, Ahmad T, Maqbool A, Shi -
+vachi CS, Tariq M (2021) Deep learning-based dynamic stable 
+cluster head selection in V ANET. J Adv Transp 2021:1–21
+10. Chhabra R, Rama Krishna C, Verma S (2023) Context-aware 
+hybrid adaptive beaconing for driver behavior dissemination in 
+V ANETs. IETE J Res 69(7):4113–4129
+11. Abdulrazzak HN, Hock GC, Radzi NAM, Tan NML (2023) A new 
+unsupervised validation index model suitable for energy-efficient 
+clustering techniques in V ANET. IEEE Access 11:63251–63265
+12. Graham J, Medico A, Dividino R, De Grande RE (2023) Edge 
+clustering and communication efficiency with GNNs in Internet 
+of Vehicles, In: Proceedings of the International Conference on 
+Wireless Intelligent Distributed Environment Communication, 
+pp. 47–64
+and comparative analysis against baseline models—stan -
+dard GCN and MIXHOP GCN—the proposed model dem -
+onstrates significant improvements in clustering accuracy, 
+network efficiency, and CH stability.
+The experimental results reveal that V AST-GCN con -
+sistently outperforms existing models across a range of 
+vehicular densities (100, 500, and 1000 nodes) and mobility 
+conditions (10, 25, and 30 m/s). It achieves superior modu -
+larity and silhouette scores, indicating enhanced commu -
+nity structure and cluster cohesion. Furthermore, the model 
+reduces packet delay and increases throughput, showcasing 
+its practical viability for real-time V2V communication. 
+Most notably, V AST-GCN maintains lower cluster head 
+change rates, contributing to reduced routing overhead and 
+more stable network topologies.
+By integrating spatial, temporal, and channel atten -
+tion mechanisms into the GCN architecture, V AST-GCN 
+effectively captures the multifaceted relationships within 
+vehicular networks. This enables the formation of robust 
+and adaptive clusters even under high-mobility and high-
+density conditions. In conclusion, V AST-GCN represents 
+a significant advancement in intelligent transportation sys -
+tems, offering a scalable and reliable solution for dynamic 
+CH selection in V ANETs. In summary, the excellence of the 
+proposed V AST-GCN lies in its ability to integrate spatial, 
+temporal, and channel attention within the GCN framework, 
+thereby achieving more stable and efficient cluster head 
+selection than existing methods. Its consistent improve -
+ments across multiple metrics validate its robustness under 
+varying densities and speeds. This work marks a significant 
+advancement in intelligent transportation systems, offering 
+a scalable foundation for future real-world deployment and 
+further research in attention-driven vehicular networking. 
+Future work can explore real-world deployment scenarios, 
+scalability to larger urban networks, and further enhance -
+ments through federated learning or hybrid communication 
+protocols.
+Acknowledgements The authors convey their sincere thanks to 
+“Christ University, Bengaluru-560029, India.” for providing all neces-
+sary research facilities.
+Author Contributions Authors Anish Shandilya have done Conceptu -
+alization, Methodology, Software, Validation, analysis, Writing - Orig-
+inal Draft, Varuna Gupta has done Writing - Review & Editing, Bosco 
+Paul Alapatt and Ramesh Chandra Poonia have done the Visualization 
+and Supervision.
+Funding No funding sources have been involved in the present inves-
+tigation.
+Data Availability The data supporting this study were generated using 
+the Simulation of Urban Mobility (SUMO).
+1 3
+25 Page 16 of 17
+
+=== PAGE 17 ===
+International Journal of Networked and Distributed Computing (2025) 13:25
+18. Huo Y , Wang Z, Wu H (2024) A multi-objective roadside units 
+deployment strategy. Comput Commun 225:45–57
+19. Xu M (2021) Understanding graph embedding methods and their 
+applications. SIAM Rev 63(4):825–853
+20. Jabbar MK, Trabelsi H (2022) A novelty of hypergraph cluster -
+ing model (HGCM) for urban scenario in V ANET. IEEE Access 
+10:66672–66693
+21. Singh R, Saluja D, Kumar S (2021) Graphical approach for V2V 
+connectivity enhancement in clustering-based V ANET, IEEE 
+Wireless Commun. Lett., vol. 10, no. 6, pp. 1217–1221
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional affiliations.
+13. Pei L, Cao Y , Kang Y , Xu Z, Zhao Z (2023) Self-supervised 
+spatiotemporal clustering of vehicle emissions with graph con -
+volutional network, IEEE Transactions on Neural Networks and 
+Learning Systems, early access
+14. Bhandari J, Adhikari S, Basnet B (2022) Trust-based cluster -
+ing for V ANETs using machine learning. J Netw Comput Appl 
+203:103379
+15. Radhika D (2021) Deep learned Ruzicka similaritive spectral 
+clustered oppositional dragonfly optimized routing in V ANET. 
+Turk J Comput Math Educ 12(12):3069–3086
+16. Jahangeer N, Paramasivan B, Shunmugapriya B, Aldabbas H 
+(2019) Dynamic cluster-based connectivity approach for vehicu -
+lar ad hoc networks. in Intelligent computing paradigm and cut -
+ting edge technologies. Springer, pp 187–197
+17. Naskath J, Sivakamasundari G, Begum AAS (2023) A study on 
+different deep learning algorithms used in deep neural nets: MLP, 
+SOM, and DBN. Wirel Pers Commun 128:2913–2936
+1 3
+Page 17 of 17 25
+

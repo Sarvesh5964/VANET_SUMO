@@ -1,0 +1,6 @@
+Model,Stability_%_mean,Stability_%_std,CH_Changes_mean,CH_Changes_std,CHCR_mean,CHCR_std,CH_Lifetime_s_mean,CH_Lifetime_s_std,1Hop_%_mean,1Hop_%_std,Reach_%_mean,Reach_%_std,Delay_us_mean,Delay_us_std,Throughput_Kbps_mean,Throughput_Kbps_std
+DANMF+Attn,91.36,,28.0,,2.0,,1.88,,12.87,,13.2,,59.69,,0.95,
+DANMF+MAL-ACH,91.36,,39.0,,2.7857,,1.4,,10.4,,10.87,,58.27,,0.78,
+GCN,56.71,,39.0,,2.7857,,1.4,,17.87,,18.33,,68.23,,1.31,
+MixHopGCN,60.64,,37.0,,2.6429,,1.46,,17.13,,18.33,,71.0,,1.31,
+VAST-GCN,75.86,,20.0,,1.4286,,2.5,,18.87,,20.07,,73.42,,1.44,

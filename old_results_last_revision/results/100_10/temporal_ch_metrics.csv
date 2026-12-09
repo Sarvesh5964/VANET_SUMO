@@ -1,0 +1,6 @@
+Scenario,Model,CH_Changes_Total,CHCR (Change Rate),Avg_CH_Lifetime_s,Intra_Cluster_1Hop_Conn_%,Intra_Cluster_Path_Reach_%,Comm_Delay_us,Throughput_Kbps
+100_10,GCN,14,1.0,3.33,18.33,19.07,69.41,1.37
+100_10,MixHopGCN,16,1.1429,3.0,12.47,12.53,57.77,0.9
+100_10,VAST-GCN,18,1.2857,2.73,17.53,17.8,66.79,1.28
+100_10,DANMF+Attn,14,1.0,3.33,11.33,11.4,54.56,0.82
+100_10,Proposed (DANMF+MAL-ACH),9,0.6429,4.62,9.4,9.53,50.45,0.68
